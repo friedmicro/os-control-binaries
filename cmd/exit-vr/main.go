@@ -10,9 +10,8 @@ import (
 
 func main() {
 	var wg sync.WaitGroup
-	wg.Add(2)
+	wg.Add(1)
 	go baseStateToggle(&wg)
-	go markOutOfVR(&wg)
 	wg.Wait()
 
 	if err := osctl.ShutdownThickClient(); err != nil {
@@ -24,13 +23,6 @@ func main() {
 func baseStateToggle(wg *sync.WaitGroup) {
 	if err := osctl.Webhook(osctl.WebhookVR); err != nil {
 		fmt.Fprintln(os.Stderr, "exit-vr: webhook:", err)
-	}
-	defer wg.Done()
-}
-
-func markOutOfVR(wg *sync.WaitGroup) {
-	if err := os.Remove("/tmp/windows-bare-metal"); err != nil && !os.IsNotExist(err) {
-		fmt.Fprintln(os.Stderr, "exit-vr: remove marker:", err)
 	}
 	defer wg.Done()
 }

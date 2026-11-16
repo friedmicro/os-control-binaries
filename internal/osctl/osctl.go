@@ -11,6 +11,8 @@ import (
 	"time"
 )
 
+const WindowsBareMetalFile = "/tmp/windows-bare-metal"
+
 const (
 	ThickClientHost = "192.168.1.8"
 	WindowsVM       = "192.168.1.27"
@@ -267,4 +269,27 @@ func WindowsHostShutdown() error {
 		return err
 	}
 	return ShutdownThickClient()
+}
+
+func WindowsBareMetal() error {
+	if err := WakeThickClient(); err != nil {
+		return err
+	}
+	if err := os.WriteFile(WindowsBareMetalFile, nil, 0o644); err != nil {
+		return err
+	}
+	if err := SSHExec(ThickClientHost, "windows-host"); err != nil {
+		return err
+	}
+	return nil
+}
+
+func ExitWindowsBareMetal() error {
+	if err := os.Remove(WindowsBareMetalFile); err != nil {
+		return err
+	}
+	if err := ShutdownThickClient(); err != nil {
+		return err
+	}
+	return nil
 }
