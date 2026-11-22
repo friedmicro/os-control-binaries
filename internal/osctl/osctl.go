@@ -113,10 +113,7 @@ func CloseNicPort() error {
 	if err := privilegedRun("ip", "link", "set", "ens18", "up"); err != nil {
 		return err
 	}
-	if err := privilegedRun("ip", "link", "set", "ens27", "down"); err != nil {
-		return err
-	}
-	return privilegedRun("systemctl", "start", "ci")
+	return privilegedRun("ip", "link", "set", "ens27", "down")
 }
 
 func OpenNicPortNonPrivilege() error {
@@ -130,10 +127,7 @@ func OpenNicPort() error {
 	if err := privilegedRun("ip", "link", "set", "ens18", "down"); err != nil {
 		return err
 	}
-	if err := privilegedRun("ip", "link", "set", "ens27", "up"); err != nil {
-		return err
-	}
-	return privilegedRun("systemctl", "start", "ci")
+	return privilegedRun("ip", "link", "set", "ens27", "up")
 }
 
 func AthenaStop(host string) error {
